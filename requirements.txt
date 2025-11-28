@@ -1,0 +1,30 @@
+# Core numerical + image/video processing
+numpy>=2.0,<2.3.0
+opencv-python
+Pillow
+soundfile
+ffmpeg-python
+
+# LLM / OpenAI client
+openai>=1.0.0
+
+# Configuration + settings
+python-dotenv
+pydantic>=2.0
+pydantic-settings>=2.0
+
+# helpful for CLI formatting (not required but recommended)
+rich
+
+# Web Service Dependencies
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart
+aiofiles
+
+# PDF Generation
+reportlab>=4.0.0
+
+# Streamlit Frontend
+streamlit>=1.28.0
+requests>=2.31.0
