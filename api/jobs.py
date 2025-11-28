@@ -112,6 +112,9 @@ class JobManager:
             job.pdf_ready = True
             job.completed_at = datetime.now()
             
+            # Schedule cleanup after 5 minutes
+            asyncio.create_task(self._schedule_cleanup(job_id, delay_minutes=5))
+            
         except Exception as e:
             job.status = "failed"
             job.error = str(e)
@@ -119,6 +122,23 @@ class JobManager:
             job.completed_at = datetime.now()
             print(f"Job {job_id} failed:")
             traceback.print_exc()
+            
+            # Schedule cleanup after 2 minutes even on failure
+            asyncio.create_task(self._schedule_cleanup(job_id, delay_minutes=2))
+    
+    async def _schedule_cleanup(self, job_id: str, delay_minutes: int = 5):
+        """Schedule cleanup of job files after delay"""
+        try:
+            await asyncio.sleep(delay_minutes * 60)  # Convert minutes to seconds
+            storage.cleanup_job(job_id)
+            print(f"[CLEANUP] Cleaned up files for job {job_id}")
+            
+            # Remove job from memory after cleanup
+            if job_id in self.jobs:
+                del self.jobs[job_id]
+                
+        except Exception as e:
+            print(f"[CLEANUP ERROR] Failed to cleanup job {job_id}: {e}")
 
 
 # Singleton instance
